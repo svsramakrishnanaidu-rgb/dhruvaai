@@ -1,4 +1,4 @@
-name: DHRUVA AI quality checks
+name: DHRUVA AI build verification
 
 on:
   push:
@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Lint and production build
+    name: Type-check and production build
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -34,7 +34,7 @@ jobs:
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
 
-      - name: Run ESLint rules (known baseline; non-blocking)
+      - name: Run ESLint (non-blocking baseline)
         continue-on-error: true
         run: "bunx eslint . --rule 'prettier/prettier: off'"
 
