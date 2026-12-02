@@ -14,6 +14,7 @@ weather, market prices and practical farming tools.
 ![TanStack Start](https://img.shields.io/badge/TanStack-Start-FF4154)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-In%20development-F5C518)
+[![Build verification](https://github.com/svsramakrishnanaidu-rgb/dhruvaai/actions/workflows/quality.yml/badge.svg)](https://github.com/svsramakrishnanaidu-rgb/dhruvaai/actions/workflows/quality.yml)
 
 [Explore the web app](https://dhruvaai.lovable.app/) · [Local setup](#local-development) · [Architecture](#architecture) · [Data and safety](#data-quality-and-safety)
 
@@ -62,6 +63,7 @@ Install Git and Bun, and use a Node.js version compatible with the Vite toolchai
 ```bash
 git clone https://github.com/svsramakrishnanaidu-rgb/dhruvaai.git
 cd dhruvaai
+cp .env.example .env  # optional integration configuration
 bun install --frozen-lockfile
 bun run dev
 ```
@@ -75,7 +77,7 @@ Open the local development URL printed in the terminal.
 | `bun run build` | Build the application |
 | `bun run preview` | Preview a compatible local build |
 
-These are existing package scripts; successful execution is not claimed here. Some integrations may require environment configuration. Do not add duplicate Vite plugins already supplied by the Lovable configuration.
+These are existing package scripts; successful execution is not claimed here. Some integrations may require environment configuration. Do not add duplicate Vite plugins already supplied by the Lovable configuration. The GitHub Actions workflow requires TypeScript type-checking and a production build; ESLint currently runs as a non-blocking baseline while existing lint findings are triaged.
 
 ## Architecture
 
