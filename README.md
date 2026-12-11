@@ -1,26 +1,54 @@
-<div align="center">
-
-<img src="docs/assets/dhruva-banner.svg" width="100%" alt="DHRUVA AI — smart agricultural advisory"/>
+![An illustrated patchwork of Andhra Pradesh rice fields and irrigation channels after the monsoon](docs/artwork/cover.webp)
 
 # DHRUVA AI
 
-**Farm smarter. See further. Grow better.**
+Explore Andhra Pradesh agriculture by district, crop and growing condition. The district registry contains 26 entries, and the calculator reference table covers 18 crops. The app brings those local records together with separate weather and market views.
 
-Agricultural advisory web application for exploring crop information, district profiles,
-weather, market prices and practical farming tools.
+[Project website](https://dhruvaai.lovable.app/) · [Try a calculator](#work-through-a-calculation) · [Engineering guide](ENGINEERING_GUIDE.md) · [Original brief](docs/ORIGINAL_PROJECT_BRIEF.md)
 
-![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![TanStack Start](https://img.shields.io/badge/TanStack-Start-FF4154)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
-![Status](https://img.shields.io/badge/Status-In%20development-F5C518)
-[![Build verification](https://github.com/svsramakrishnanaidu-rgb/dhruvaai/actions/workflows/quality.yml/badge.svg)](https://github.com/svsramakrishnanaidu-rgb/dhruvaai/actions/workflows/quality.yml)
+## How the district crop list is assembled
 
-[Explore the web app](https://dhruvaai.lovable.app/) · [Local setup](#local-development) · [Architecture](#architecture) · [Data and safety](#data-quality-and-safety)
+~~~mermaid
+flowchart TD
+    D["District name or slug"] --> R["Find the district entry"]
+    R --> E["Resolve its curated crop slugs"]
+    D --> M["Find crops tagged for the district"]
+    E --> U["Append unique crops by slug"]
+    M --> U
+    U --> G["Display the district crop gallery"]
+~~~
 
-</div>
+A lookup begins with the district’s explicitly listed crops, preserving their order. It then appends matching crop records that have not already appeared. A set of crop slugs prevents duplicates even when a crop occurs in both sources. [District lookup](src/data/ap-districts.ts) · [Crop index](src/data/crops/index.ts)
 
----
+## Work through a calculation
+
+The water-depth helper multiplies a crop coefficient by a reference depth per day and a duration. One millimetre across one square metre corresponds to one litre. The helper uses 4,046.86 m² per acre and rounds the displayed depth and volume separately. [Calculator source](src/lib/calculators.ts)
+
+With Node.js 24, run the included arithmetic example from the repository root.
+
+~~~sh
+node examples/water-depth.mjs
+~~~
+
+For illustrative inputs of `1 × 4 mm/day × 5 days`, the program returns **20 mm** and **80,937 litres per acre**. It illustrates a unit conversion. Farm-specific irrigation decisions need local inputs. [Example program](examples/water-depth.mjs) · [Calculator interface](src/routes/calculators.tsx)
+
+## Run locally
+
+~~~sh
+bun install --frozen-lockfile
+bun run dev
+~~~
+
+Use the address printed by Vite. For optional integrations, consult the [environment template](.env.example). Weather observations and market quotations depend on the configured source and observation time.
+
+| To explore | Start here |
+| --- | --- |
+| District selection and detail pages | [District index](src/routes/districts.index.tsx) |
+| Crop reference records | [Crop modules](src/data/crops) |
+| Reproducing a production build | [Build workflow](.github/workflows/quality.yml) |
+
+<details>
+<summary>Full project reference, implementation notes and limitations</summary>
 
 ## Overview
 
@@ -144,3 +172,5 @@ The hosted link comes from the original project README; current availability has
 ## Engineering guide
 
 [Explore working mechanisms, architecture diagrams and acceptance criteria](ENGINEERING_GUIDE.md). The guide distinguishes documented functionality from proposed improvements and tests that still require execution.
+
+</details>
